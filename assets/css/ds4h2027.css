@@ -394,3 +394,49 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   .btn, .card { transition: none; }
   .btn:hover, a.card:hover { transform: none; }
 }
+
+/* ---------- Theme line (about) ---------- */
+.theme-line { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 500; }
+.theme-quote { font-style: italic; color: var(--navy) !important; }
+
+/* ---------- Key dates ---------- */
+.deadlines { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; gap: 12px; }
+.deadlines li {
+  display: grid; grid-template-columns: 96px 1fr auto auto; align-items: center; gap: 20px;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 22px;
+}
+.deadlines time { display: flex; flex-direction: column; color: var(--muted); font-size: 13px; line-height: 1.2; }
+.deadlines time b { font-size: 30px; font-weight: 900; color: var(--green); letter-spacing: -.02em; }
+.deadlines h3 { font-size: 17px; margin-bottom: 2px; }
+.deadlines p { margin: 0; font-size: 14px; color: var(--muted); }
+.deadlines .dl-link { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.deadlines li.is-closed { opacity: .55; }
+.deadlines li.is-event { background: var(--forest-900); border-color: var(--forest-900); }
+.deadlines li.is-event time, .deadlines li.is-event p { color: rgba(255, 255, 255, .7); }
+.deadlines li.is-event time b { color: var(--gold); font-size: 26px; }
+.deadlines li.is-event h3 { color: #fff; }
+.deadlines li.is-event .dl-link { color: var(--gold); }
+@media (max-width: 640px) {
+  .deadlines li { grid-template-columns: 72px 1fr; gap: 10px 14px; }
+  .deadlines .chip, .deadlines .dl-link { grid-column: 2; justify-self: start; }
+}
+
+/* ---------- 2026 recap ---------- */
+.section-sand2 { background: var(--sage-2); }
+.recap-person { align-items: flex-start; }
+.recap-person img {
+  width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+  border: 3px solid #fff; box-shadow: 0 0 0 3px var(--gold);
+}
+.recap-icon { width: 96px; height: 96px; border-radius: 50%; font-size: 44px; background: var(--forest-900); color: var(--gold); }
+.recap-person p { flex: 1; }
+
+/* Form links stay hidden until a link is set in assets/js/ds4h2027.js */
+[data-form-link][hidden] { display: none; }
+
+@media (max-width: 1060px) and (min-width: 901px) {
+  .nav-links a { padding: 8px 8px; font-size: 14px; }
+}
+.section-dark .section-head a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.deadlines li.is-event time b { white-space: nowrap; }
+@media (max-width: 640px) { .deadlines li.is-event time b { font-size: 20px; } }
