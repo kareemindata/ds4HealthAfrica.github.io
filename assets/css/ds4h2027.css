@@ -441,3 +441,4 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 .section-dark .section-head a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .deadlines li.is-event time b { white-space: nowrap; }
 @media (max-width: 640px) { .deadlines li.is-event time b { font-size: 20px; } }
+@media (max-width: 1000px) and (min-width: 761px) { .programme .cards-3 { grid-template-columns: 1fr 1fr; } }

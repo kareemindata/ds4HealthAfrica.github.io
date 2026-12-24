@@ -1,0 +1,62 @@
+/*
+ * 2026 archive page: flags and small-screen fixes.
+ * Loaded after main.css on 2026/index.html only.
+ */
+
+/* Archive banner (fixed at the bottom); keep page content clear of it */
+.archive-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040;
+  background: #ffb612; color: #000; text-align: center;
+  padding: 8px 12px; font-weight: 400; font-size: 14px; line-height: 1.4;
+}
+.archive-banner a { color: #000; }
+body { padding-bottom: 40px; }
+
+/* Flags under each organizer card */
+.social-block .flag-row { display: flex; justify-content: center; gap: 6px; margin: 10px 0 0; }
+.social-block .flag-row img {
+  width: 28px; height: 21px; border-radius: 3px; object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .12);
+}
+
+/* Equal-height wrap for 2-up rows on tablets (Bootstrap 3 floats) */
+@media (min-width: 768px) and (max-width: 991px) {
+  /* let organizer cards flow 2-up across the grouped rows */
+  #organizers > .container { display: flex; flex-wrap: wrap; }
+  #organizers > .container::before, #organizers > .container::after { display: none; }
+  #organizers > .container > .row { display: contents; }
+  #organizers .col-md-12 { flex: 0 0 100%; }
+  #speakers .row { display: flex; flex-wrap: wrap; }
+  #speakers .row::before, #speakers .row::after { display: none; }
+  #speakers .col-md-offset-2 { margin-left: 0; }
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  body { padding-bottom: 64px; }
+  .archive-banner { font-size: 13px; padding: 8px 10px; }
+
+  /* smaller logo so it does not cover the hero */
+  .site-branding .logo, .site-branding .logo img { width: 52px; height: 52px; }
+  .site-branding { margin-top: 2px; }
+
+  /* hero: grow with its content instead of a fixed 100vh table cell */
+  .site-header { display: block; height: auto; min-height: 100vh; }
+  .site-header .intro { display: block; height: auto; padding: 110px 18px 60px; }
+  .site-header .intro h2 { font-size: 19px; }
+  .site-header .intro h3 { font-size: 18px; line-height: 1.35; }
+  .site-header .intro p { font-size: 15px; }
+  .site-header .intro br + br { display: none; }
+
+  /* facts: 2 x 2 */
+  .facts .col-xs-6 { margin-bottom: 18px; }
+  .facts h3 { font-size: 18px; }
+
+  /* programme: stack time above the details */
+  .schedule-item { flex-direction: column; }
+  .schedule-item .time { min-width: 0; margin-bottom: 4px; }
+  .schedule-item .details { padding-left: 0; }
+
+  .contribution h3 { font-size: 20px; }
+  .section { padding: 56px 0; }
+}
