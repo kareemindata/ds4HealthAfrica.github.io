@@ -321,7 +321,8 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   background: var(--sage); color: var(--navy); font-size: 18px;
 }
 .member .socials a:hover { background: var(--green); color: #fff; }
-.member .flag { position: absolute; top: 14px; right: 16px; font-size: 18px; line-height: 1; }
+.member .flag { position: absolute; top: 14px; right: 16px; display: flex; gap: 4px; line-height: 0; }
+.member .flag img { width: 28px; height: 21px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(12, 35, 64, .12); }
 @media (max-width: 1000px) { .team-grid > .member { flex-basis: calc((100% - 36px) / 3); } }
 @media (max-width: 760px) { .team-grid > .member { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 420px) { .team-grid > .member { flex-basis: 100%; } }
