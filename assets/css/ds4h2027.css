@@ -225,6 +225,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .ticker-track ul { display: flex; align-items: center; }
 .ticker li { display: flex; align-items: center; gap: 22px; padding: 16px 0 16px 22px; font-weight: 700; font-size: 17px; white-space: nowrap; }
 .ticker li::after { content: "\271A"; color: var(--gold); font-size: 14px; }
+.ticker a { color: #fff; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+.ticker a:hover, .ticker a:focus-visible { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+/* stop the line while it is pointed at or tabbed into, so links are easy to click */
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- About ---------- */
@@ -314,7 +318,7 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 }
 .member h3 { font-size: 18px; }
 .member .aff { font-size: 14px; color: var(--muted); flex: 0; }
-.member .role { background: #e3f3ea; color: var(--green); }
+.member .role { background: #e3f3ea; color: var(--green); align-self: center; text-align: center; justify-content: center; }
 .member .socials { display: flex; gap: 6px; margin-top: 4px; }
 .member .socials a {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
@@ -391,6 +395,7 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker-track, .ecg .ecg-blip, .pulse-dot::after { animation: none; }
+  .ticker { overflow-x: auto; }
   .ecg .ecg-blip { display: none; }
   .btn, .card { transition: none; }
   .btn:hover, a.card:hover { transform: none; }
