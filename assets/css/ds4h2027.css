@@ -1,8 +1,8 @@
 /*
- * DS4Health 2027 — Deep Learning Indaba 2027, Johannesburg, South Africa.
+ * DS4Health 2027 — Data Science for Health in Africa workshop, Johannesburg, South Africa.
  * Typeface: Roboto (self-hosted, same family as earlier editions).
- * Colors follow the DLI 2027 identity (Indaba green, gold, navy).
- * Motif: an ECG pulse line, the heartbeat of health and the "drum beat" of DLI 2027.
+ * Colors: forest green, gold, navy.
+ * Motif: an ECG pulse line, the heartbeat of health.
  */
 
 :root {
@@ -400,28 +400,6 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 .theme-line { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 500; }
 .theme-quote { font-style: italic; color: var(--navy) !important; }
 
-/* ---------- Key dates ---------- */
-.deadlines { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; gap: 12px; }
-.deadlines li {
-  display: grid; grid-template-columns: 96px 1fr auto auto; align-items: center; gap: 20px;
-  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 22px;
-}
-.deadlines time { display: flex; flex-direction: column; color: var(--muted); font-size: 13px; line-height: 1.2; }
-.deadlines time b { font-size: 30px; font-weight: 900; color: var(--green); letter-spacing: -.02em; }
-.deadlines h3 { font-size: 17px; margin-bottom: 2px; }
-.deadlines p { margin: 0; font-size: 14px; color: var(--muted); }
-.deadlines .dl-link { font-weight: 700; font-size: 14px; white-space: nowrap; }
-.deadlines li.is-closed { opacity: .55; }
-.deadlines li.is-event { background: var(--forest-900); border-color: var(--forest-900); }
-.deadlines li.is-event time, .deadlines li.is-event p { color: rgba(255, 255, 255, .7); }
-.deadlines li.is-event time b { color: var(--gold); font-size: 26px; }
-.deadlines li.is-event h3 { color: #fff; }
-.deadlines li.is-event .dl-link { color: var(--gold); }
-@media (max-width: 640px) {
-  .deadlines li { grid-template-columns: 72px 1fr; gap: 10px 14px; }
-  .deadlines .chip, .deadlines .dl-link { grid-column: 2; justify-self: start; }
-}
-
 /* ---------- 2026 recap ---------- */
 .section-sand2 { background: var(--sage-2); }
 .recap-person { align-items: flex-start; }
@@ -439,8 +417,6 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   .nav-links a { padding: 8px 8px; font-size: 14px; }
 }
 .section-dark .section-head a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-.deadlines li.is-event time b { white-space: nowrap; }
-@media (max-width: 640px) { .deadlines li.is-event time b { font-size: 20px; } }
 @media (max-width: 1000px) and (min-width: 761px) { .programme .cards-3 { grid-template-columns: 1fr 1fr; } }
 
 /* ==========================================================
@@ -500,19 +476,12 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   .card h3 { font-size: 18px; }
   .card p { font-size: 14.5px; }
   .icon-tile { width: 42px; height: 42px; font-size: 22px; border-radius: 12px; }
-  .card .card-cta, .deadlines .dl-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .card .card-cta { display: inline-flex; align-items: center; min-height: 44px; }
 
   /* get involved: icon beside the text instead of above it */
   #get-involved .card { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; row-gap: 6px; align-items: start; }
   #get-involved .card > *:not(.icon-tile) { grid-column: 2; }
   #get-involved .card .icon-tile { grid-row: 1 / span 4; }
-
-  /* key dates */
-  .deadlines { gap: 10px; }
-  .deadlines li { padding: 14px 16px; border-radius: 16px; grid-template-columns: 62px 1fr; gap: 4px 12px; }
-  .deadlines time b { font-size: 26px; }
-  .deadlines h3 { font-size: 16px; }
-  .deadlines p { font-size: 13.5px; }
 
   /* programme: 2-up compact tiles */
   .programme .cards-3 { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -597,12 +566,8 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 @media (max-width: 760px) {
   #get-involved .card .chip, .recap-person .chip { justify-self: start; }
 }
-@media (max-width: 640px) {
-  .deadlines .chip { grid-column: 2; grid-row: 2; justify-self: start; align-self: center; }
-  .deadlines .dl-link { grid-column: 2; grid-row: 2; justify-self: end; }
-}
 /* touch screens of any size: comfortable tap targets */
 @media (pointer: coarse) {
-  .card .card-cta, .deadlines .dl-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .card .card-cta { display: inline-flex; align-items: center; min-height: 44px; }
   .footer li a { display: inline-block; padding: 7px 0; }
 }

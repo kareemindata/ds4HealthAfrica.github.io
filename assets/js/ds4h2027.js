@@ -41,16 +41,4 @@ var DS4H_FORMS = {
     if (link) { link.href = url; link.hidden = false; }
     if (status) { status.textContent = 'Open now'; status.className = 'chip chip-open'; }
   });
-
-  // Mark DLI deadlines that have passed (deadline day counts as open)
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-  document.querySelectorAll('[data-deadline]').forEach(function (li) {
-    var d = new Date(li.getAttribute('data-deadline') + 'T23:59:59');
-    if (d < today) {
-      li.classList.add('is-closed');
-      var chip = li.querySelector('[data-deadline-status]');
-      if (chip) { chip.textContent = 'Closed'; chip.className = 'chip chip-tba'; }
-    }
-  });
 })();
