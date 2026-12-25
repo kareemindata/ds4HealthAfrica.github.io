@@ -136,7 +136,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden; color: #fff; text-align: center;
-  padding: 150px 0 0;
+  padding: 150px 0 72px;
   background:
     radial-gradient(60% 50% at 50% 38%, rgba(10, 92, 54, .85), transparent 70%),
     radial-gradient(40% 40% at 85% 10%, rgba(253, 184, 19, .14), transparent 70%),
@@ -202,8 +202,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: relative; z-index: 2;
   display: grid; grid-template-columns: repeat(4, 1fr);
   margin: 64px auto 0; max-width: 980px;
-  border: 1px solid rgba(255, 255, 255, .12); border-bottom: 0;
-  border-radius: 22px 22px 0 0; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px; overflow: hidden;
   background: rgba(255, 255, 255, .04);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
@@ -214,22 +214,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-facts i { color: var(--gold); font-size: 22px; display: block; margin-bottom: 6px; }
 @media (max-width: 760px) {
   .hero { padding-top: 120px; }
-  .hero-facts { grid-template-columns: 1fr 1fr; border-radius: 20px 20px 0 0; }
+  .hero-facts { grid-template-columns: 1fr 1fr; border-radius: 20px; }
   .hero-facts div:nth-child(3) { border-left: 0; }
   .hero-facts div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
 }
-
-/* ---------- Ticker ---------- */
-.ticker { background: var(--green); color: #fff; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, .12); }
-.ticker-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.ticker-track ul { display: flex; align-items: center; }
-.ticker li { display: flex; align-items: center; gap: 22px; padding: 16px 0 16px 22px; font-weight: 700; font-size: 17px; white-space: nowrap; }
-.ticker li::after { content: "\271A"; color: var(--gold); font-size: 14px; }
-.ticker a { color: #fff; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
-.ticker a:hover, .ticker a:focus-visible { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
-/* stop the line while it is pointed at or tabbed into, so links are easy to click */
-.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
@@ -394,8 +382,7 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ticker-track, .ecg .ecg-blip, .pulse-dot::after { animation: none; }
-  .ticker { overflow-x: auto; }
+  .ecg .ecg-blip, .pulse-dot::after { animation: none; }
   .ecg .ecg-blip { display: none; }
   .btn, .card { transition: none; }
   .btn:hover, a.card:hover { transform: none; }
@@ -449,7 +436,7 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   .nav-links a { padding: 13px 14px; font-size: 16px; }
 
   /* hero: badge, title, year, tagline, text and both buttons on the first screen */
-  .hero { padding-top: 92px; }
+  .hero { padding-top: 92px; padding-bottom: 40px; }
   .hero-badge { font-size: 12.5px; padding: 6px 12px; gap: 8px; }
   .hero h1 { font-size: 25px; margin-top: 18px; }
   .hero-year { font-size: clamp(96px, 30vw, 150px); }
@@ -464,7 +451,6 @@ a.card:hover, .card.hoverable:hover { transform: translateY(-4px); box-shadow: v
   .hero-facts strong { font-size: 17px; }
   .hero-facts span { font-size: 12.5px; }
   .hero-facts i { font-size: 19px; margin-bottom: 4px; }
-  .ticker li { font-size: 15px; padding: 12px 0 12px 18px; gap: 18px; }
 
   /* about */
   .about h2 { font-size: 30px; }
